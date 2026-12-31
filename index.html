@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#e8cbd5">
+    <title>Our Little Love Diary ♡</title>
+    <style>
+        :root {
+            --pink: #d9aebd;
+            --pink2: #f0dce3;
+            --blue: #a9bfd2;
+            --blue2: #dce7ef;
+            --ink: #514956;
+            --paper: #fffaf7
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #e8dce1;
+            background-image: radial-gradient(circle at 15% 20%, #d9c4d4 0 2px, transparent 3px), radial-gradient(circle at 85% 75%, #b9cbd9 0 2px, transparent 3px);
+            min-height: 100vh
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        .screen {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 22px
+        }
+
+        .panel {
+            width: min(520px, 100%);
+            background: var(--paper);
+            border: 1px solid #ead9df;
+            border-radius: 24px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 18px 50px #79627325
+        }
+
+        .kicker {
+            font: 12px Arial, sans-serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #8a7182
+        }
+
+        .cover-title {
+            font-size: clamp(34px, 9vw, 54px);
+            line-height: 1.05;
+            margin: 16px 0;
+            color: #765d75
+        }
+
+        .cover-sub {
+            color: #7d7580;
+            line-height: 1.7
+        }
+
+        .heart {
+            font-size: 34px;
+            color: #b77f9b;
+            margin: 12px
+        }
+
+        button {
+            border: 0;
+            border-radius: 999px;
+            padding: 13px 22px;
+            background: #b9cbd9;
+            color: #394b5a;
+            cursor: pointer;
+            box-shadow: 0 5px 14px #6c839022
+        }
+
+        button:hover {
+            filter: brightness(.97)
+        }
+
+        .pinkbtn {
+            background: #d9aebd;
+            color: #563f4b
+        }
+
+        .field {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d9c7d2;
+            border-radius: 12px;
+            text-align: center;
+            letter-spacing: 5px;
+            margin: 12px 0;
+            background: white;
+            color: #514956
+        }
+
+        .hint {
+            font: 12px Arial, sans-serif;
+            color: #8c818a;
+            line-height: 1.5
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .book-wrap {
+            max-width: 760px;
+            width: 100%;
+            margin: auto;
+            padding: 22px 14px 34px
+        }
+
+        .topline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            font: 12px Arial, sans-serif;
+            letter-spacing: 1px;
+            color: #6e6370
+        }
+
+        .book {
+            background: var(--paper);
+            border: 1px solid #ead9df;
+            border-radius: 18px;
+            min-height: 570px;
+            padding: clamp(22px, 5vw, 46px);
+            box-shadow: 0 20px 55px #65536622;
+            position: relative;
+            overflow: hidden
+        }
+
+        .book:before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid #eadde3;
+            border-radius: 12px;
+            pointer-events: none
+        }
+
+        .page {
+            position: relative;
+            z-index: 1;
+            animation: appear .35s ease
+        }
+
+        .page h2 {
+            font-size: clamp(27px, 6vw, 39px);
+            font-weight: normal;
+            color: #85677f;
+            margin: 8px 0 18px
+        }
+
+        .page p {
+            font-size: 17px;
+            line-height: 1.85;
+            margin: 0 0 14px;
+            white-space: pre-line
+        }
+
+        .page .date {
+            font: 12px Arial, sans-serif;
+            letter-spacing: 2px;
+            color: #8299aa
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 16px
+        }
+
+        .controls button {
+            min-width: 110px
+        }
+
+        .music {
+            font: 12px Arial, sans-serif;
+            letter-spacing: .5px
+        }
+
+        .footer {
+            text-align: center;
+            font: 12px Arial, sans-serif;
+            color: #817783;
+            margin-top: 14px
+        }
+
+        @keyframes appear {
+            from {
+                opacity: .25;
+                transform: translateY(5px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+
+        @media(max-width:480px) {
+            .book {
+                min-height: 590px
+            }
+
+            .page p {
+                font-size: 16px
+            }
+
+            .topline {
+                font-size: 10px
+            }
+        }
+
+        /* scrapbook accessories: soft blush + powder-blue details */
+        body {
+            background-color: #eadfe5;
+            background-image: radial-gradient(circle at 8% 12%, #d6b7c9 0 2px, transparent 3px), radial-gradient(circle at 92% 18%, #b7cbdc 0 2px, transparent 3px), radial-gradient(circle at 15% 88%, #b7cbdc 0 2px, transparent 3px), radial-gradient(circle at 88% 82%, #d6b7c9 0 2px, transparent 3px)
+        }
+
+        .panel {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fffaf8 0%, #fffdfb 58%, #f5f8fb 100%);
+            border: 1px solid #e8d4de
+        }
+
+        .panel:before {
+            content: '✧';
+            position: absolute;
+            top: 13px;
+            left: 18px;
+            color: #b8a0b3;
+            font-size: 23px;
+            transform: rotate(-12deg)
+        }
+
+        .panel:after {
+            content: '♡';
+            position: absolute;
+            right: 18px;
+            bottom: 12px;
+            color: #d7aabd;
+            font-size: 26px;
+            transform: rotate(12deg)
+        }
+
+        .cover-title {
+            text-shadow: 2px 3px 0 #f3e5eb
+        }
+
+        .kicker:after {
+            content: '  ✦';
+            color: #b7a4b7
+        }
+
+        .book-wrap {
+            position: relative
+        }
+
+        .book-wrap:before,
+        .book-wrap:after {
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+            font-size: 25px;
+            color: #bd91aa;
+            opacity: .9
+        }
+
+        .book-wrap:before {
+            content: '✧';
+            top: 3px;
+            left: 4px;
+            transform: rotate(-15deg)
+        }
+
+        .book-wrap:after {
+            content: '♡';
+            top: 3px;
+            right: 4px;
+            transform: rotate(12deg)
+        }
+
+        .topline {
+            padding: 9px 12px;
+            border: 1px dashed #d8c2ce;
+            border-radius: 14px;
+            background: #fffaf7cc
+        }
+
+        .topline span {
+            font-weight: bold;
+            color: #8a6f86
+        }
+
+        .book {
+            background: linear-gradient(115deg, #fffaf7 0%, #fffdfa 70%, #f7fafc 100%);
+            border-radius: 21px;
+            box-shadow: 0 22px 60px #65536625, inset 0 0 0 5px #fffaf8
+        }
+
+        .book:before {
+            inset: 13px;
+            border: 1px dashed #dfcbd5;
+            border-radius: 13px
+        }
+
+        .book:after {
+            content: '✦  ♡  ✦';
+            position: absolute;
+            bottom: 17px;
+            right: 25px;
+            font: 12px Arial, sans-serif;
+            letter-spacing: 4px;
+            color: #b7a2b2;
+            opacity: .8
+        }
+
+        .page {
+            padding: 12px 4px 28px
+        }
+
+        .page:before {
+            content: ' ';
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            width: 76px;
+            height: 19px;
+            transform: translateX(-50%) rotate(-2deg);
+            background: #dce7efaa;
+            border-left: 1px solid #c9d8e2;
+            border-right: 1px solid #c9d8e2;
+            box-shadow: 0 2px 4px #7c718022
+        }
+
+        .page .date {
+            display: inline-block;
+            padding: 7px 12px;
+            margin: 12px 0 4px;
+            border-radius: 30px;
+            background: #edf2f5;
+            border: 1px solid #d9e3e9;
+            color: #8295a5
+        }
+
+        .page h2 {
+            position: relative;
+            padding-bottom: 15px;
+            margin-top: 12px
+        }
+
+        .page h2:after {
+            content: ' ';
+            position: absolute;
+            bottom: 3px;
+            left: 50%;
+            width: 64px;
+            height: 2px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, #d9aebd, #a9bfd2);
+            border-radius: 3px
+        }
+
+        .page p {
+            padding: 4px 5px
+        }
+
+        .controls button {
+            border: 1px solid #e3d1da
+        }
+
+        .footer {
+            display: inline-block;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 7px 17px;
+            border-radius: 20px;
+            background: #fffaf7;
+            border: 1px dashed #d9c7d2;
+            letter-spacing: 1px
+        }
+
+        .music {
+            border: 1px solid #d5e0e8;
+            background: #e6eef3;
+            color: #526879
+        }
+
+        #prev:disabled {
+            opacity: .45
+        }
+
+        @media(max-width:480px) {
+            .book {
+                min-height: 590px
+            }
+
+            .book:after {
+                bottom: 12px;
+                right: 18px
+            }
+
+            .page {
+                padding-left: 1px;
+                padding-right: 1px
+            }
+
+            .controls button {
+                min-width: 0;
+                padding: 12px 15px;
+                font-size: 12px
+            }
+
+            .topline {
+                padding: 8px
+            }
+
+            .book-wrap:before {
+                left: 1px
+            }
+
+            .book-wrap:after {
+                right: 1px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <section id="welcome" class="screen">
+        <div class="panel">
+            <div class="kicker">a tiny surprise, made with love</div>
+            <div class="heart">♡</div>
+            <div class="hint" style="letter-spacing:5px;color:#b69aaf;margin-top:-5px">✧ ୨୧ ✧</div>
+            <h1 class="cover-title">Our Little<br>Love Diary</h1>
+            <p class="cover-sub">A little book, a lot of feelings.<br>Especially for my favorite person.</p>
+            <button class="pinkbtn" id="openGift">OPEN YOUR GIFT ♡</button>
+            <p class="hint">psst… there's a little secret inside.</p>
+        </div>
+    </section>
+    <section id="lock" class="screen hidden">
+        <div class="panel">
+            <div class="kicker">a secret for you</div>
+            <div class="heart">🔒</div>
+            <h2 style="font-weight:normal;color:#85677f">Only you can open this</h2>
+            <p class="cover-sub">Masukkan tanggal yang punya tempat spesial buat kita.</p>
+            <input id="password" class="field" type="password" inputmode="numeric" maxlength="8" placeholder="DDMMYYYY"
+                aria-label="Password">
+            <button class="pinkbtn" id="unlock">UNLOCK MY DIARY</button>
+            <p id="error" class="hint" style="color:#a35e78"></p>
+            <p class="hint">Format password: DDMMYYYY</p>
+        </div>
+    </section>
+    <section id="diary" class="hidden">
+        <div class="book-wrap">
+            <div class="topline"><span>♡ OUR LITTLE LOVE DIARY <small style="font-size:10px;color:#b49bad"> · made with
+                        love</small></span><button class="music" id="musicBtn">♫ PLAY MUSIC</button></div>
+            <main class="book">
+                <article id="page" class="page"></article>
+            </main>
+            <div class="controls"><button id="prev">← PREVIOUS</button><button class="pinkbtn" id="next">NEXT PAGE
+                    →</button></div>
+            <div class="footer" id="counter"></div>
+            <audio id="audio" loop preload="none" src="music.mpeg"></audio>
+            <p class="hint" style="text-align:center">Musik sudah disimpan di dalam diary ini ♡</p>
+        </div>
+    </section>
+    <script>
+        const pages = [
+            {tag: "A LITTLE GIFT FOR YOU", title: "To My Loveee<3", body: `Hi, sayangggku!\n\nSurpriseee! I made something special for you. Mungkin ini bukan hadiah yang paling mahal atau paling mewah, but I hope you know that every little thing inside this book was made with so much love.\n\nAku cuma ingin punya sesuatu yang bisa kamu buka kapan saja, sesuatu yang bisa mengingatkan kamu kalau ada seseorang di sini yang selalu senang punya kamu.\n\nSo, take your time, okay? Read every page slowly, because every little word has a piece of my heart in it.\n\nWelcome to our little world. 🤍`},
+            {tag: "01 · THE BEGINNING", title: "How Our Story Begins", body: `Who would've thought that a simple game could bring me to someone as special as you?\n\nAwalnya kita cuma dua orang yang nggak sengaja bertemu di sebuah game. Nggak pernah benar-benar tahu kalau dari sebuah pertemuan sederhana itu, kita bisa sampai sejauh ini.\n\nLucu ya, sometimes the most unexpected things turn into the most beautiful parts of our lives.\n\nAku bersyukur karena dari sekian banyak orang yang bisa aku temui, aku dipertemukan sama kamu. Dan sekarang, kamu bukan cuma seseorang yang aku kenal dari game. Kamu sudah menjadi seseorang yang punya tempat tersendiri di hati aku.`},
+            {tag: "02 · OUR FIRST LITTLE ADVENTURE", title: "A Game, A Memory, Us", body: `It's funny how a game became the beginning of something this beautiful.\n\nDulu mungkin kita cuma dua orang yang bermain bersama, menyelesaikan misi, bercanda, dan menghabiskan waktu di dunia virtual.\n\nBut look at us now. Dari yang awalnya cuma teman bermain, sekarang kamu menjadi seseorang yang selalu ingin aku temui, bahkan setelah game-nya selesai.\n\nKalau ada kenangan kecil yang ingin aku simpan selamanya, salah satunya adalah momen ketika kita masih menjadi dua karakter kecil di dalam game, tanpa tahu kalau suatu hari kita akan saling menyayangi sejauh ini.\n\nI wish I could experience those little moments all over again with you. ♡`},
+            {tag: "03 · JUST US", title: "Little Adventure", body: `A little memory of us, in our own tiny world.\n\nMungkin buat orang lain ini cuma permainan biasa. Tapi buat aku, setiap momen yang kita lewati di sana menyimpan cerita tentang dua orang yang pernah bertemu lewat game, lalu menemukan sesuatu yang jauh lebih berarti.\n\nEvery little moment with you becomes a memory worth keeping.`},
+            {tag: "04 · A FAVORITE DUO", title: "My Favorite Teammate", body: `Di antara banyak hal yang bisa aku lakukan, salah satu yang paling menyenangkan adalah menghabiskan waktu bareng kamu.\n\nNggak harus selalu menang, nggak harus selalu punya permainan yang sempurna. Sometimes, having you there is already enough to make it fun.\n\nYou're my favorite teammate, in the game and in this little life of ours. ♡`},
+            {tag: "05 · ANOTHER LITTLE MEMORY", title: "Still Choosing You", body: `Aku suka bagaimana hal-hal sederhana bisa mengingatkan aku pada banyak hal.\n\nSemoga nanti kita punya lebih banyak kesempatan untuk membuat kenangan baru, tertawa karena hal-hal kecil, dan menyimpan semuanya dalam ingatan kita.\n\nMore little adventures with you, please.`},
+            {tag: "06 · THINGS I LOVE ABOUT YOU", title: "You, In A Thousand Little Ways", body: `Sometimes I don't even know how to explain why I love you.\n\nBukan cuma karena hal-hal besar yang kamu lakukan, tapi juga karena hal-hal kecil yang mungkin bahkan nggak kamu sadari.\n\nAku suka ketika kamu membuat aku tersenyum tanpa harus berusaha terlalu keras. Aku suka ketika kita bisa membicarakan hal-hal random yang sebenarnya nggak penting, tapi entah kenapa selalu terasa menyenangkan.\n\nAku suka menjadi seseorang yang bisa bercerita sama kamu. And most importantly, I love being able to call you mine.`},
+            {tag: "07 · THINGS I WISH YOU KNEW", title: "A Little Note From My Heart", body: `Aku mungkin nggak selalu pandai menunjukkan perasaan. Kadang aku bisa terlalu banyak berpikir, kadang aku ingin dimengerti tanpa harus menjelaskan semuanya, dan kadang aku hanya ingin sedikit lebih diperhatikan.\n\nBut please know that I never expect us to be perfect.\n\nAku juga masih belajar menjadi pasangan yang lebih baik buat kamu. Aku ingin belajar memahami kamu, mendengarkan cerita kamu, dan menerima bahwa kita berdua punya kekurangan masing-masing.\n\nI want to be someone you can talk to, not someone you have to hide your feelings from.`},
+            {tag: "08 · A PROMISE, JUST FOR US", title: "Let's Keep Growing", body: `I can't promise you a perfect relationship.\n\nTapi aku ingin berusaha menjaga apa yang sudah kita punya. Aku ingin kita tetap punya alasan untuk tertawa bersama, tetap saling bercerita, tetap saling mendukung, dan nggak berhenti mengenal satu sama lain meskipun waktu terus berjalan.\n\nAku ingin kita tumbuh bersama, bukan saling meninggalkan ketika keadaan mulai terasa sulit.\n\nAnd if someday things get a little complicated, I hope we remember why we started.`},
+            {tag: "09 · UNTIL OUR NEXT CHAPTER", title: "My Dearest Sayangggku", body: `i love you, more than these little words could ever explain.\n\nJadi, jangan bosan sama aku ya, sayanggg. Karena kalau boleh jujur, aku masih mau jatuh cinta sama kamu berkali-kali, bahkan pada orang yang sama.\n\nYaitu kamu. 🤍\n\nAku masih mau mendengar cerita-cerita kamu, masih mau tertawa karena hal random bersama kamu, masih mau mengenal sisi-sisi baru dari diri kamu, dan masih mau menciptakan banyak kenangan yang nantinya bisa kita ceritakan lagi.\n\nThank you for being part of my little world.\n\nIf I could choose all over again, I would still choose you.\n\nWith all my love,\nYour girl. ♡\n\nEnd of this book, but never the end of our story.`}
+        ];
+        let current = 0;
+        const $ = id => document.getElementById(id);
+        $("openGift").onclick = () => {$("welcome").classList.add("hidden"); $("lock").classList.remove("hidden");};
+        $("unlock").onclick = () => {if ($("password").value === "23052026") {$("lock").classList.add("hidden"); $("diary").classList.remove("hidden"); render();} else {$("error").textContent = "Hmm, coba ingat lagi tanggal spesial kita 🤍";} };
+        $("password").addEventListener("keydown", e => {if (e.key === "Enter") $("unlock").click()});
+        function render() {const p = pages[current]; $("page").innerHTML = `<div class="date">${p.tag}</div><h2>${p.title}</h2><p>${p.body}</p>${p.image ? `<img src="${p.image}" alt="Kenangan game kita"><div class="caption">${p.caption}</div>` : ""}`; $("counter").textContent = `PAGE ${current + 1} OF ${pages.length}`; $("prev").disabled = current === 0; $("next").textContent = current === pages.length - 1 ? "READ AGAIN ↻" : "NEXT PAGE →";}
+        $("prev").onclick = () => {if (current > 0) {current--; render()} };
+        $("next").onclick = () => {if (current < pages.length - 1) {current++; render()} else {current = 0; render()} };
+        $("musicBtn").onclick = async () => {const a = $("audio"); try {if (a.paused) {await a.play(); $("musicBtn").textContent = "♫ PAUSE MUSIC"} else {a.pause(); $("musicBtn").textContent = "♫ PLAY MUSIC"} } catch (e) {alert("Pastikan file music.mp3 berada di folder yang sama dengan diary.html.")} };
+    </script>
+</body>
+
+</html>
